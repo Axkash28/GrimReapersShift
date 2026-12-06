@@ -1,21 +1,38 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class ReaperMovement : MonoBehaviour
 {
-    public float speed = 6f;      // how fast the reaper moves
-    public float minX = -8f;      // furthest he can go left
-    public float maxX = 8f;       // furthest he can go right
+    public float speed = 6f; // how fast the reaper moves
+    public float minX = -8f; // furthest he can go left
+    public float maxX = 8f; // furthest he can go right
+    private Animator animator;
+    private bool canDash = true;
+    private bool isDashing;
+    [SerializeField] private float dashingPower = 24f;
+    [SerializeField] private float dashingTime = 0.2f;
+    [SerializeField] private float dashingCooldown = 1f;
+    private bool isRunning;
+    [SerializeField] private TrailRenderer tr;
 
     private SpriteRenderer spriteRenderer;
+    private Rigidbody2D rb;
 
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        rb = GetComponent<Rigidbody2D>();
+       animator = GetComponent<Animator>();
     }
 
     void Update()
     {
+        if (isDashing)
+        {
+            return;
+        }
+
         float move = 0f;
         if (Keyboard.current.aKey.isPressed)
         {
@@ -34,7 +51,7 @@ public class ReaperMovement : MonoBehaviour
         pos.x = Mathf.Clamp(pos.x, minX, maxX);
         transform.position = pos;
 
-        //to flip the reaper depending on the direction he moves
+        // Flip the reaper depending on the direction he moves
         if (move < 0)
         {
             spriteRenderer.flipX = true;
@@ -43,5 +60,57 @@ public class ReaperMovement : MonoBehaviour
         {
             spriteRenderer.flipX = false;
         }
+
+        // Dash
+        if (Keyboard.current.leftShiftKey.wasPressedThisFrame && canDash)
+        {
+            StartCoroutine(Dash());
+        }
+
+        // Attack
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            animator.SetTrigger("Attack");
+        }
+
+        //running
+        if (move != 0)
+        {
+            animator.SetBool("isRunning", true);
+        }
+        else
+        {
+            animator.SetBool("isRunning", false);
+        }
     }
-}
+    private IEnumerator Dash()
+    {
+        canDash = false;
+        isDashing = true;
+
+        // Dash the way he's facing
+        float direction = 1f;
+        if (spriteRenderer.flipX)
+        {
+            direction = -1f;
+        }
+
+        rb.linearVelocity = new Vector2(direction * dashingPower, 0f);
+        tr.emitting = true;
+
+        yield return new WaitForSeconds(dashingTime);
+
+        rb.linearVelocity = Vector2.zero;   // stop the dash
+        tr.emitting = false;
+
+        // Keep him on screen after the dash
+        Vector3 pos = transform.position;
+        pos.x = Mathf.Clamp(pos.x, minX, maxX);
+        transform.position = pos;
+
+        isDashing = false;
+
+        yield return new WaitForSeconds(dashingCooldown);
+        canDash = true;
+    }
+} 

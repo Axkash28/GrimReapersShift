@@ -13,6 +13,9 @@ GameObject:
   - component: {fileID: 2484105351674109111}
   - component: {fileID: 6652821590563894280}
   - component: {fileID: 7136131408201269830}
+  - component: {fileID: -103104724753307590}
+  - component: {fileID: 2889820018139557136}
+  - component: {fileID: -4302000058652502762}
   m_Layer: 0
   m_Name: Human
   m_TagString: Untagged
@@ -188,3 +191,43 @@ MonoBehaviour:
   - {fileID: 6255106881681047739, guid: db39aa604d521f744b4713af042e0899, type: 3}
   - {fileID: 5739758923916580078, guid: db39aa604d521f744b4713af042e0899, type: 3}
   timePerFrame: 0.1
+--- !u!114 &-103104724753307590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 449354220202727806}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1131b343e6864c47a37db1850790b00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HumanWalk
+  frames: []
+  timePerFrame: 0.1
+--- !u!114 &2889820018139557136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 449354220202727806}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1131b343e6864c47a37db1850790b00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HumanWalk
+  frames: []
+  timePerFrame: 0.1
+--- !u!114 &-4302000058652502762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 449354220202727806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9250fdc324bb8f4f90a9d58b303bc35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HumanGround

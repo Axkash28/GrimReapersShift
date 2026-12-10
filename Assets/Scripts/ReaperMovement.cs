@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public class ReaperMovement : MonoBehaviour
 {
-    public float speed = 6f; // how fast the reaper moves
+    public float speed = 9f; // how fast the reaper moves
     public float minX = -8f; // furthest he can go left
     public float maxX = 8f; // furthest he can go right
     private Animator animator;

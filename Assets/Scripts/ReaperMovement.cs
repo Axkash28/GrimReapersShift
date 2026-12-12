@@ -15,6 +15,7 @@ public class ReaperMovement : MonoBehaviour
     [SerializeField] private float dashingCooldown = 1f;
     private bool isRunning;
     [SerializeField] private TrailRenderer tr;
+    public GameObject attackHitbox;   // drag AttackHitbox here
 
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rb;
@@ -24,6 +25,7 @@ public class ReaperMovement : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         rb = GetComponent<Rigidbody2D>();
        animator = GetComponent<Animator>();
+       attackHitbox.SetActive(false);   // hitbox off at the start
     }
 
     void Update()
@@ -71,6 +73,8 @@ public class ReaperMovement : MonoBehaviour
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             animator.SetTrigger("Attack");
+            attackHitbox.SetActive(true);        // hitbox on
+            Invoke("HideHitbox", 0.3f);          // turn it off after 0.3 seconds
         }
 
         //running
@@ -83,6 +87,11 @@ public class ReaperMovement : MonoBehaviour
             animator.SetBool("isRunning", false);
         }
     }
+    void HideHitbox()
+    {
+        attackHitbox.SetActive(false);
+    }
+
     private IEnumerator Dash()
     {
         canDash = false;

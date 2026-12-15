@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class AttackHitbox : MonoBehaviour
 {
-    public GameObject explosionPrefab;   // drag the Explosion prefab here
+    public GameObject explosionPrefab;
+    public SoulCounter soulCounter;
+    // drag the Explosion prefab here
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -12,6 +14,7 @@ public class AttackHitbox : MonoBehaviour
             GameObject boom = Instantiate(explosionPrefab, other.transform.position, Quaternion.identity);
             Destroy(boom, 0.32f);   // remove the explosion after its 4 frames
             Destroy(other.gameObject);
+            soulCounter.AddSoul();
         }
     }
 }

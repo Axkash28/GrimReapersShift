@@ -8,6 +8,7 @@ public class HumanSpawner : MonoBehaviour
     public float spawnInterval = 3f;    // seconds between humans
     public float gravity = 0.5f;          // how fast humans fall
     public float gravityIncrease = 0.025f; // how much faster each new human falls
+    public float lastSpawnTime = 0f;   // when the last human appeared
 
     private float timer = 0f;
 
@@ -18,6 +19,7 @@ public class HumanSpawner : MonoBehaviour
         if (timer >= spawnInterval)
         {
             timer = 0f;
+            lastSpawnTime = Time.time;   // remember when this human spawned
             
             int lane = Random.Range(0, lanes.Length); // Pick a random lane
 

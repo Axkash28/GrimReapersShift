@@ -8,6 +8,7 @@ TagManager:
   - Human
   - Heart
   - Energy
+  - Portal
   layers:
   - Default
   - TransparentFX

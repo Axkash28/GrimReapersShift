@@ -522,9 +522,9 @@ Canvas:
   m_GameObject: {fileID: 777378928}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
+  m_RenderMode: 1
+  m_Camera: {fileID: 519420031}
+  m_PlaneDistance: 5
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
@@ -535,7 +535,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!224 &777378932
 RectTransform:
@@ -872,8 +872,8 @@ Transform:
   m_GameObject: {fileID: 1362197666}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0548, y: 0.0146, z: 0}
-  m_LocalScale: {x: 1.1036681, y: 1.0099062, z: 1}
+  m_LocalPosition: {x: 0.01, y: 0.0146, z: 0}
+  m_LocalScale: {x: 1.168012, y: 1.0099062, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -917,8 +917,8 @@ MonoBehaviour:
   - 5.08
   - 7.62
   spawnY: 6
-  wallInterval: 8
-  minWallInterval: 5
+  wallInterval: 4
+  minWallInterval: 2.5
   wallGravity: 0.6
   humanSpawner: {fileID: 185793389}
   gapAfterHuman: 0.3
@@ -1060,6 +1060,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2389639408778970856, guid: 4b4f60ebfb75039458e86050700b24bd, type: 3}
+      propertyPath: souls
+      value: -15
+      objectReference: {fileID: 0}
+    - target: {fileID: 2389639408778970856, guid: 4b4f60ebfb75039458e86050700b24bd, type: 3}
       propertyPath: soulsText
       value: 
       objectReference: {fileID: 802178355}
@@ -1069,7 +1073,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7613255053985050141, guid: 4b4f60ebfb75039458e86050700b24bd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -8.73
       objectReference: {fileID: 0}
     - target: {fileID: 7613255053985050141, guid: 4b4f60ebfb75039458e86050700b24bd, type: 3}
       propertyPath: m_LocalPosition.y

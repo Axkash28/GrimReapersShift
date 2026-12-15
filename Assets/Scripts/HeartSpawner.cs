@@ -28,6 +28,7 @@ public class HeartSpawner : MonoBehaviour
 
             // Walls come a bit more often next time
             wallInterval = wallInterval - 0.25f;
+
             if (wallInterval < minWallInterval) { wallInterval = minWallInterval; }
         }
     }

@@ -19,7 +19,7 @@ public class SoulCounter : MonoBehaviour
 
     public void LoseSoul()
     {
-        souls = souls - 1;
+        souls = souls - 2;
         soulsText.text = "Souls: " + souls;
     }
 }

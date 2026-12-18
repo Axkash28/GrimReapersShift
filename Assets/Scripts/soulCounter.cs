@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class SoulCounter : MonoBehaviour
 {
@@ -15,11 +16,17 @@ public class SoulCounter : MonoBehaviour
     {
         souls = souls + 1;
         soulsText.text = "Souls: " + souls;
+        if (souls >= 0)
+        {
+            SceneManager.LoadScene("Ending");
+        }
     }
+
 
     public void LoseSoul()
     {
         souls = souls - 2;
         soulsText.text = "Souls: " + souls;
     }
+
 }

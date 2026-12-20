@@ -16,6 +16,8 @@ public class ReaperMovement : MonoBehaviour
     private bool isRunning;
     [SerializeField] private TrailRenderer tr;
     public GameObject attackHitbox;   // drag AttackHitbox here
+    public AudioClip swingSound;
+    AudioSource audioSource;
 
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rb;
@@ -26,6 +28,7 @@ public class ReaperMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
        animator = GetComponent<Animator>();
        attackHitbox.SetActive(false);   // hitbox off at the start
+        audioSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -73,6 +76,7 @@ public class ReaperMovement : MonoBehaviour
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             animator.SetTrigger("Attack");
+            audioSource.PlayOneShot(swingSound);
             attackHitbox.SetActive(true);        // hitbox on
             Invoke("HideHitbox", 0.3f);          // turn it off after 0.3 seconds
         }

@@ -299,6 +299,7 @@ MonoBehaviour:
   dashingCooldown: 0
   tr: {fileID: 8731165881268724190}
   attackHitbox: {fileID: 444621402064165701}
+  swingSound: {fileID: 8300000, guid: 199e6785b057b6e4ba59cee2e5d0979e, type: 3}
 --- !u!96 &8731165881268724190
 TrailRenderer:
   serializedVersion: 4
@@ -443,8 +444,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 8300000, guid: 199e6785b057b6e4ba59cee2e5d0979e, type: 3}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0

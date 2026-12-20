@@ -1,21 +1,18 @@
 using UnityEngine;
 
-public class HumanWalk : MonoBehaviour
+public class FrameAnimator : MonoBehaviour
 {
-    public Sprite[]frames;
-        public float timePerFrame = 0.1f;
+    public Sprite[] frames;
+    public float timePerFrame = 0.1f;
     private SpriteRenderer spriteRenderer;
     private int currentFrame = 0;
     private float timer = 0f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
-
     }
 
-    // Update is called once per frame
     void Update()
     {
         timer = timer + Time.deltaTime;

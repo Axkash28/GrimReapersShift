@@ -7,7 +7,7 @@ public class BossPortal : MonoBehaviour
     {
         if (other.gameObject.tag == "Player")
         {
-            SceneManager.LoadScene("Intro");
+            SceneManager.LoadScene("Scene3");
         }
     }
 }

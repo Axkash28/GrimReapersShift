@@ -9,7 +9,7 @@ public class HeartHit : MonoBehaviour
         {
             Destroy(gameObject);
         }
-      
+
         if (other.gameObject.tag == "Player")
         {
             other.GetComponent<SoulCounter>().LoseSoul();

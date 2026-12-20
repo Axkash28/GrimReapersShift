@@ -4,9 +4,9 @@ using System.Collections;
 
 public class BossTalk : MonoBehaviour
 {
-    public TMP_Text bossText;             
+    public TMP_Text bossText;
     [TextArea] public string message = "You lazy disgrace, you slept through your shift and got us in soul debt. Recover it or you're FIRED";
-    public float letterDelay = 0.05f;     
+    public float letterDelay = 0.05f;
     private bool hasTalked = false;
 
     void OnTriggerEnter2D(Collider2D other)

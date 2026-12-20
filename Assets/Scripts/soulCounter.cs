@@ -18,10 +18,9 @@ public class SoulCounter : MonoBehaviour
         soulsText.text = "Souls: " + souls;
         if (souls >= 0)
         {
-            SceneManager.LoadScene("Ending");
+            SceneManager.LoadScene("Scene5");
         }
     }
-
 
     public void LoseSoul()
     {

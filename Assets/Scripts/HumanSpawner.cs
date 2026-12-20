@@ -21,7 +21,7 @@ public class HumanSpawner : MonoBehaviour
         {
             timer = 0f;
             lastSpawnTime = Time.time;   // remember when this human spawned
-            
+
             int lane = Random.Range(0, lanes.Length); // Pick a random lane
 
             GameObject newHuman = Instantiate(humanPrefab, new Vector3(lanes[lane], spawnY, 0), Quaternion.identity); // Create the human above that lane
@@ -29,10 +29,10 @@ public class HumanSpawner : MonoBehaviour
             // Make it fall, a bit faster each time
             newHuman.GetComponent<Rigidbody2D>().gravityScale = gravity;
             gravity = gravity + gravityIncrease;
-            if (gravity > maxGravity) { 
+            if (gravity > maxGravity)
+            {
                 gravity = maxGravity;
             }
-           
         }
     }
 }

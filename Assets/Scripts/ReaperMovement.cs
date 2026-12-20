@@ -13,7 +13,6 @@ public class ReaperMovement : MonoBehaviour
     [SerializeField] private float dashingPower = 24f;
     [SerializeField] private float dashingTime = 0.2f;
     [SerializeField] private float dashingCooldown = 1f;
-    private bool isRunning;
     [SerializeField] private TrailRenderer tr;
     public GameObject attackHitbox;   // drag AttackHitbox here
     public AudioClip swingSound;
@@ -26,8 +25,8 @@ public class ReaperMovement : MonoBehaviour
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         rb = GetComponent<Rigidbody2D>();
-       animator = GetComponent<Animator>();
-       attackHitbox.SetActive(false);   // hitbox off at the start
+        animator = GetComponent<Animator>();
+        attackHitbox.SetActive(false);   // hitbox off at the start
         audioSource = GetComponent<AudioSource>();
     }
 
@@ -81,7 +80,7 @@ public class ReaperMovement : MonoBehaviour
             Invoke("HideHitbox", 0.3f);          // turn it off after 0.3 seconds
         }
 
-        //running
+        // running
         if (move != 0)
         {
             animator.SetBool("isRunning", true);
@@ -91,6 +90,7 @@ public class ReaperMovement : MonoBehaviour
             animator.SetBool("isRunning", false);
         }
     }
+
     void HideHitbox()
     {
         attackHitbox.SetActive(false);
@@ -126,4 +126,4 @@ public class ReaperMovement : MonoBehaviour
         yield return new WaitForSeconds(dashingCooldown);
         canDash = true;
     }
-} 
+}

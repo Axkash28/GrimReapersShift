@@ -6,6 +6,7 @@ public class KongStrong : MonoBehaviour
 
     void Update()
     {
+        //rotate kongstrong.
         transform.Rotate(0, spinSpeed * Time.deltaTime, 0);
     }
 

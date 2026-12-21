@@ -17,7 +17,7 @@ public class BossTalk : MonoBehaviour
             StartCoroutine(TypeText());
         }
     }
-
+    //co routine to make the text appear letter by letter
     IEnumerator TypeText()
     {
         bossText.text = "";

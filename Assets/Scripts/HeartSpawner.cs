@@ -2,17 +2,17 @@ using UnityEngine;
 
 public class HeartSpawner : MonoBehaviour
 {
-    public GameObject heartPrefab;   // drag the Heart prefab here
-    public float[] lanes = { -7.62f, -5.08f, -2.54f, 0f, 2.54f, 5.08f, 7.62f };
+    public GameObject heartPrefab;   
+    public float[] lanes = { -7.62f, -5.08f, -2.54f, 0f, 2.54f, 5.08f, 7.62f }; //creating lanes
     public float spawnY = 6f;
 
     // Heart walls
-    public float wallInterval = 8f;        // seconds between walls
-    public float minWallInterval = 5f;     // fastest it can get
-    public float wallGravity = 0.4f;       // always takes 2 seconds to fall
+    public float wallInterval = 8f;        
+    public float minWallInterval = 5f;     
+    public float wallGravity = 0.4f;       
 
-    public HumanSpawner humanSpawner;      // drag the HumanSpawner object here
-    public float gapAfterHuman = 0.3f;     // wait this long after a human
+    public HumanSpawner humanSpawner;      
+    public float gapAfterHuman = 0.3f;    
 
     private float wallTimer = 0f;
 

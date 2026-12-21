@@ -16,7 +16,8 @@ public class EndingFade : MonoBehaviour
 
     IEnumerator FadeIn()
     {
-        float speed = 1f / fadeTime;     // how much alpha to add per second
+        // how much alpha to add per second
+        float speed = 1f / fadeTime;    
         float alpha = 0f;
 
         while (alpha < 1f)
@@ -24,7 +25,7 @@ public class EndingFade : MonoBehaviour
             alpha = Mathf.MoveTowards(alpha, 1f, speed * Time.deltaTime);
             spriteRenderer.color = new Color(1f, 1f, 1f, alpha);
             restartButton.alpha = alpha;
-            yield return null;           // loop after a frame
+            yield return null; // loop after a frame
         }
     }
 }

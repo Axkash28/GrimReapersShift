@@ -7,7 +7,8 @@ public class HumanGround : MonoBehaviour
         // Did we hit the ground?
         if (collision.gameObject.tag == "Ground")
         {
-            Destroy(gameObject);   // remove this human
+            //destroy human
+            Destroy(gameObject);   
         }
     }
 }
